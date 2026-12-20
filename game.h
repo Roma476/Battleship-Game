@@ -1,7 +1,7 @@
 #ifndef GAME_H
 #define GAME_H
 
-#include <stdbool.h>
+#include <stdlib.h>
 #include "game_types.h"
 #include "bot.h"
 

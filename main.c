@@ -1,10 +1,17 @@
+#include <stdbool.h>
+#include <string.h>
 #include "game.h"
+#include "color.h"
 
 // Friciu Robert Gabriel, es_Battaglia-Navale, inizio: 2026.01.27  -  fine: 2026.03.03, righe: 708
 	
-// TO DO LIST: Aggiungere colori
-	
-int main() {
+int main(int argc, char *argv[]) {
+	bool colors_disabled = false;
+	if (argc > 1 && (strcmp(argv[1], "--no-color") == 0 || strcmp(argv[1], "-nc") == 0)) {
+		colors_disabled = true;
+	}
+	initialize_colors(colors_disabled);
+
 	int campo1[DIM_CAMPO][DIM_CAMPO] = {0};
 	int campo2[DIM_CAMPO][DIM_CAMPO] = {0};
 	
