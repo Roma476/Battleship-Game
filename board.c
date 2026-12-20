@@ -138,19 +138,19 @@ void stampa_campoPos(int campo[DIM_CAMPO][DIM_CAMPO], Giocatore *giocatore) {
 					switch (campo[i][j]) {
 						case 0: printf("| ~ |"); break;
 						case 2: printf("| N |"); break;
-						default: system("cls"); printf("\nERRORE! Il programma ha riscontrato un errore sconosciuto alla riga 281!"); break;
+						default: printf("\nErrore Sconosciuto: il primo switch in board.c è entrato nel default."); break;
 					}
 				} else if (j == 0) {
 					switch (campo[i][j]) {
 						case 0: printf(" | ~ |"); break;
 						case 2: printf(" | N |"); break;
-						default: system("cls"); printf("\nERRORE! Il programma ha riscontrato un errore sconosciuto alla riga 281!"); break;
+						default: printf("\nErrore Sconosciuto: il primo switch in board.c è entrato nel default."); break;
 					}
 				} else {
 					switch (campo[i][j]) {
 						case 0: printf(" ~ |"); break;
 						case 2: printf(" N |"); break;
-						default: system("cls"); printf("\nERRORE! Il programma ha riscontrato un errore sconosciuto alla riga 281!"); break;
+						default: printf("\nErrore Sconosciuto: il primo switch in board.c è entrato nel default."); break;
 					}
 				}
 			}
@@ -186,7 +186,7 @@ void stampa_campo(int campo1[DIM_CAMPO][DIM_CAMPO], int campo2[DIM_CAMPO][DIM_CA
 						case 1: printf("| X |"); break;
 						case 2: printf("| ~ |"); break;
 						case 3: printf("| : |"); break;
-						default: system("cls"); printf("\nERRORE! Il programma ha riscontrato un errore sconosciuto alla riga 448!"); break;
+						default: printf("\nErrore Sconosciuto: il secondo switch in board.c è entrato nel default."); break;
 					}
 				} else if (j == 0) {
 					switch (campo1[i][j]) {
@@ -194,7 +194,7 @@ void stampa_campo(int campo1[DIM_CAMPO][DIM_CAMPO], int campo2[DIM_CAMPO][DIM_CA
 						case 1: printf(" | X |"); break;
 						case 2: printf(" | ~ |"); break;
 						case 3: printf(" | : |"); break;
-						default: system("cls"); printf("\nERRORE! Il programma ha riscontrato un errore sconosciuto alla riga 456!"); break;
+						default: printf("\nErrore Sconosciuto: il secondo switch in board.c è entrato nel default."); break;
 					}
 				} else {
 					switch (campo1[i][j]) {
@@ -202,7 +202,7 @@ void stampa_campo(int campo1[DIM_CAMPO][DIM_CAMPO], int campo2[DIM_CAMPO][DIM_CA
 						case 1: printf(" X |"); break;
 						case 2: printf(" ~ |"); break;
 						case 3: printf(" : |"); break;
-						default: system("cls"); printf("\nERRORE! Il programma ha riscontrato un errore sconosciuto alla riga 464!"); break;
+						default: printf("\nErrore Sconosciuto: il secondo switch in board.c è entrato nel default."); break;
 					}
 				}
 			}
@@ -234,7 +234,7 @@ void stampa_campo(int campo1[DIM_CAMPO][DIM_CAMPO], int campo2[DIM_CAMPO][DIM_CA
 						case 1: printf("| X |"); break;
 						case 2: printf("| ~ |"); break;
 						case 3: printf("| : |"); break;
-						default: system("cls"); printf("\nERRORE! Il programma ha riscontrato un errore sconosciuto alla riga 496!"); break;
+						default: printf("\nErrore Sconosciuto: il terzo switch in board.c è entrato nel default."); break;
 					}
 				} else if (j == 0) {
 					switch (campo2[i][j]) {
@@ -242,7 +242,7 @@ void stampa_campo(int campo1[DIM_CAMPO][DIM_CAMPO], int campo2[DIM_CAMPO][DIM_CA
 						case 1: printf(" | X |"); break;
 						case 2: printf(" | ~ |"); break;
 						case 3: printf(" | : |"); break;
-						default: system("cls"); printf("\nERRORE! Il programma ha riscontrato un errore sconosciuto alla riga 504!"); break;
+						default: printf("\nErrore Sconosciuto: il terzo switch in board.c è entrato nel default."); break;
 					}
 				} else {
 					switch (campo2[i][j]) {
@@ -250,7 +250,7 @@ void stampa_campo(int campo1[DIM_CAMPO][DIM_CAMPO], int campo2[DIM_CAMPO][DIM_CA
 						case 1: printf(" X |"); break;
 						case 2: printf(" ~ |"); break;
 						case 3: printf(" : |"); break;
-						default: system("cls"); printf("\nERRORE! Il programma ha riscontrato un errore sconosciuto alla riga 512!"); break;
+						default: printf("\nErrore Sconosciuto: il terzo switch in board.c è entrato nel default."); break;
 					}
 				}
 			}

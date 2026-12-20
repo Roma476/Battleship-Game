@@ -1,6 +1,6 @@
 # Battaglia Navale
 
-A C implementation of the classic Battleship game, playable from the Windows terminal. Supports matches between two human players or against a bot with a semi-intelligent shooting strategy.
+A C implementation of the classic Battleship game, playable from the terminal on Windows, Linux, and macOS. Supports matches between two human players or against a bot with a semi-intelligent shooting strategy.
 
 > **Language note:** the game interface is currently available in Italian only. An English version is in progress.
 
@@ -8,18 +8,23 @@ Developed by **Friciu Robert Gabriel** as a school project, January–March 2026
 
 ## Installation and build
 
-First make sure you have **GCC** installed. On Windows the easiest way is to install [MinGW-w64](https://www.mingw-w64.org/) and add its `bin` folder to your system PATH.
+First make sure you have **GCC** installed.
 
-**From the terminal** (cmd, PowerShell or the VS Code integrated terminal):
+**From a Windows terminal:**
 
 ```bash
-gcc main.c game.c board.c bot.c -o battaglia_navale.exe
-./battaglia_navale.exe
+gcc main.c game.c board.c bot.c platform.c -o battaglia_navale.exe
+.\battaglia_navale.exe
 ```
 
-**With Visual Studio Code**: install the [C/C++] extension, then run the command above in the integrated terminal.
+**From a Linux or macOS terminal:**
 
-> The project still depends on `<windows.h>` and `Sleep()`, so it requires a Windows environment.
+```bash
+gcc main.c game.c board.c bot.c platform.c -o battaglia_navale
+./battaglia_navale
+```
+
+**With Visual Studio Code**: install the [C/C++] extension, then run the appropriate command above in the integrated terminal.
 
 ## Game modes
 
@@ -34,6 +39,7 @@ gcc main.c game.c board.c bot.c -o battaglia_navale.exe
 ├── game.c/.h    — game flow, input and win detection
 ├── board.c/.h   — ship placement and board rendering
 ├── bot.c/.h     — bot AI
+├── platform.c/.h — operating-system-specific screen clearing and delays
 └── game_types.h — shared game data types and constants
 ```
 

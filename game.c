@@ -2,10 +2,10 @@
 #include <ctype.h>
 #include <stdlib.h>
 #include <string.h>
-#include <windows.h>
 
 #include "board.h"
 #include "game.h"
+#include "platform.h"
 
 void pulisci_buffer() {
 	int c;
@@ -14,7 +14,7 @@ void pulisci_buffer() {
 	
 void stampa_titolo(bool pulisci) {
 	if (pulisci) {
-		system("cls");
+		platform_clean();
 	}
 	
 	printf("\t\t\t\t\t\t\t============================================\n");
@@ -182,12 +182,12 @@ void timer() {
 		printf("\t\t\t\t\t\t\t\t\t   %d", i);
 		for (int j = 0; j < 4; j++) {
 			printf(".");
-			Sleep(250);
+			platform_sleep(250);
 		}
 		printf("\n");
 	}
 	printf("\t\t\t\t\t\t\t\t\t  !!!!!!");
-	Sleep(750);
+	platform_sleep(750);
 	stampa_titolo(true);
 }
 	
@@ -214,7 +214,7 @@ bool gestisci_campo(int campo[DIM_CAMPO][DIM_CAMPO], Giocatore *giocatore) {
 	
     if (riga < 0 || riga >= DIM_CAMPO || colonna < 0 || colonna >= DIM_CAMPO) {
         printf("\nERRORE: coordinata fuori dal campo!\n");
-        Sleep(1000);
+        platform_sleep(1000);
         return false;
     }
 	
