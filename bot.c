@@ -20,7 +20,7 @@ void BOTposiziona_navi(int campo[DIM_CAMPO][DIM_CAMPO], Bot *bot) {
     BOTinit_random();
     bot->navi_rimaste = 4;
 
-    int lunghezze[4] = {4, 3, 2, 2};
+    int lunghezze[4] = {3, 3, 3, 1};
 
     for (int n = 0; n < 4; n++) {
         bool posizionata = false;
