@@ -1,13 +1,7 @@
 #include "bot.h"
 #include <stdio.h>
 #include <stdlib.h>
-#include <stdbool.h>
 #include <time.h>
-
-#define ACQUA 0
-#define COLPITO 1
-#define NAVE 2
-#define MANCATO 3
 
 static bool inizializzato = false;
 
@@ -22,7 +16,7 @@ bool cella_valida(int r, int c) {
     return r >= 0 && r < DIM_CAMPO && c >= 0 && c < DIM_CAMPO;
 }
 
-void BOTposiziona_navi(int campo[DIM_CAMPO][DIM_CAMPO], struct Bot *bot) {
+void BOTposiziona_navi(int campo[DIM_CAMPO][DIM_CAMPO], Bot *bot) {
     BOTinit_random();
     bot->navi_rimaste = 4;
 
@@ -60,7 +54,7 @@ void BOTposiziona_navi(int campo[DIM_CAMPO][DIM_CAMPO], struct Bot *bot) {
     }
 }
 
-bool BOTgestisci_campo(int campo[DIM_CAMPO][DIM_CAMPO], struct Bot *bot) {
+bool BOTgestisci_campo(int campo[DIM_CAMPO][DIM_CAMPO], Bot *bot) {
     BOTinit_random();
 
     int r = -1, c = -1;

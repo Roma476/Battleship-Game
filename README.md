@@ -13,15 +13,13 @@ First make sure you have **GCC** installed. On Windows the easiest way is to ins
 **From the terminal** (cmd, PowerShell or the VS Code integrated terminal):
 
 ```bash
-gcc main.c bot.c -o battaglia_navale.exe
+gcc main.c game.c board.c bot.c -o battaglia_navale.exe
 ./battaglia_navale.exe
 ```
 
-**With Visual Studio Code**: install the [C/C++](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) extension by Microsoft, then use `Tasks: Run Build Task` (`Ctrl+Shift+B`) or just run the command above in the integrated terminal.
+**With Visual Studio Code**: install the [C/C++] extension, then run the command above in the integrated terminal.
 
-**With Dev-C++**: open the `.dev` project file and press `F11`.
-
-> The project depends on `<windows.h>` and `Sleep()`, so it requires a Windows environment.
+> The project still depends on `<windows.h>` and `Sleep()`, so it requires a Windows environment.
 
 ## Game modes
 
@@ -32,9 +30,11 @@ gcc main.c bot.c -o battaglia_navale.exe
 ## Repository structure
 
 ```
-├── main.c    — game logic, board rendering, turn management
-├── bot.c     — bot AI
-└── bot.h     — shared header: Bot struct, constants, prototypes
+├── main.c       — program entry point
+├── game.c/.h    — game flow, input and win detection
+├── board.c/.h   — ship placement and board rendering
+├── bot.c/.h     — bot AI
+└── game_types.h — shared game data types and constants
 ```
 
 ## Board legend
