@@ -24,4 +24,11 @@ typedef struct {
 	int colpi_a_segno;
 } Giocatore;
 
+typedef enum {
+    MODALITA_ERRORE = 0,
+    LOCAL_PVP = 1,
+    PVE = 2,
+    ONLINE_PVP = 3 // For when I'll implement sockets
+} Modalita;
+
 #endif

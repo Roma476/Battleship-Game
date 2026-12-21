@@ -43,21 +43,32 @@ void stampa_regole() {
 	stampa_titolo(true);
 }
 	
-int scelta_modalita() {
+Modalita scelta_modalita() {
 	int scelta;
+	int risultato;
+
 	printf("Seleziona il tuo sfidante:\n\t1.Persona Fisica\n\t2.Bot\nSCELTA: ");
-	scanf("%d", &scelta);
-	while (scelta != 1 && scelta != 2) {
+	while ((risultato = scanf("%d", &scelta)) != 1 || (scelta != 1 && scelta != 2)) {
+		if (risultato == EOF) {
+			printf("Errore: il programma ha ricevuto un EOF in input.");
+			return MODALITA_ERRORE;
+		}
 		pulisci_buffer();
 		stampa_titolo(true);
+		// Change the printfs here when implementing sockets
 		printf("\n\t\t\t\t\t\tATTENZIONE: PER SELEZIONARE LA PROPRIA SCELTA INSERIRE 1 O 2!\n\n");
 		printf("Seleziona il tuo sfidante:\n\t1.Persona Fisica\n\t2.Bot\nSCELTA: ");
-		scanf("%d", &scelta);
 	}
-	if (scelta == 1) {
-		return 1;
-	} else {
-		return 2;
+	pulisci_buffer();
+
+	switch (scelta) { // Change case 2 to ONLINE_PVP and case 3 to PVE when implementing sockets
+		case 1:
+			return LOCAL_PVP;
+		case 2:
+			return PVE;
+		default:
+			printf("Errore Sconosciuto: lo switch di scelta_modalita() in game.c è entrato nel default.");
+			return MODALITA_ERRORE;
 	}
 }
 	
