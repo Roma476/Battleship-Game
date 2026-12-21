@@ -24,14 +24,14 @@ void stampa_titolo(bool pulisci) {
 }
 	
 void stampa_regole() {
-	char consenso;
+	char consenso; 
 	
 	printf("Leggere prima di giocare:\n");
 	printf("Dopo aver posizionato le navi, si attachera\' a turni.\nSe il colpo finira\' in acqua verra\' segnato con ~, se invece colpira\' una nave sara\' segnato con X e quando si affondera\' una nave verra segnata di arancione.\n");
 	printf("Clicca 'INVIO' per dichiarare di aver letto le regole: ");
 	consenso = getchar();
 	
-	while (consenso != '\n') {
+	while (consenso != '\n' && consenso != EOF) {
 		pulisci_buffer();
 		stampa_titolo(true);
 		printf("\n\t\t\t\tATTENZIONE: NON PUOI COMINCIARE A GIOCARE SENZA AVER DICHIARATO DI AVER LETTO LE REGOLE!\n\n");
@@ -73,7 +73,6 @@ Modalita scelta_modalita() {
 }
 	
 void modalita1(int campo1[DIM_CAMPO][DIM_CAMPO], int campo2[DIM_CAMPO][DIM_CAMPO], Giocatore *giocatore1, Giocatore *giocatore2) {
-	pulisci_buffer();
 	stampa_titolo(true);
 
 	printf("\t\t\tATTENZIONE: Quando il programma fa partire un countdown di 5 secondi passa il pc al tuo avversario e non guardare lo schermo.\n\n");
@@ -97,14 +96,12 @@ void modalita1(int campo1[DIM_CAMPO][DIM_CAMPO], int campo2[DIM_CAMPO][DIM_CAMPO
 	posiziona_navi(campo2, giocatore2);
 		
 	// LOGICA GIOCO
-	bool running = true;
-	while (running) {
+	while (true) {
 		do {
 			stampa_titolo(true);
 			printf("\t\t\t\t\t\t\t\t\tTURNO DI: %s\n", giocatore1->nome);
 			stampa_campo(campo1, campo2, giocatore1, giocatore2);
 			if (controllo_vittoria(campo2, giocatore1)) {
-				running = false;
 				return;
 			}
 		} while (gestisci_campo(campo2, giocatore1) == true);
@@ -118,7 +115,6 @@ void modalita1(int campo1[DIM_CAMPO][DIM_CAMPO], int campo2[DIM_CAMPO][DIM_CAMPO
 			printf("\t\t\t\t\t\t\t\t\tTURNO DI: %s\n", giocatore2->nome);
 			stampa_campo(campo1, campo2, giocatore1, giocatore2);
 			if (controllo_vittoria(campo1, giocatore2)) {
-				running = false;
 				return;
 			}
 		} while (gestisci_campo(campo1, giocatore2) == true);
@@ -136,7 +132,6 @@ void modalita2(int campo1[DIM_CAMPO][DIM_CAMPO], int campo2[DIM_CAMPO][DIM_CAMPO
     bot_giocatore.colpi_dati = 0;
     bot_giocatore.colpi_a_segno = 0;
 
-    pulisci_buffer();
     stampa_titolo(true);
 
     printf("\tGIOCATORE 1\n");
@@ -149,14 +144,12 @@ void modalita2(int campo1[DIM_CAMPO][DIM_CAMPO], int campo2[DIM_CAMPO][DIM_CAMPO
     BOTposiziona_navi(campo2, bot);
 
     // LOGICA GIOCO
-    bool running = true;
-    while (running) {
+    while (true) {
         do {
             stampa_titolo(true);
             printf("\t\t\t\t\t\t\t\t\tTURNO DI: %s\n", giocatore1->nome);
             stampa_campo(campo1, campo2, giocatore1, &bot_giocatore);
             if (controllo_vittoria(campo2, giocatore1)) {
-                running = false;
                 return;
             }
         } while (gestisci_campo(campo2, giocatore1) == true);
@@ -175,7 +168,6 @@ void modalita2(int campo1[DIM_CAMPO][DIM_CAMPO], int campo2[DIM_CAMPO][DIM_CAMPO
             printf("\t\t\t\t\t\t\t\t\tTURNO DEL BOT\n");
             stampa_campo(campo1, campo2, giocatore1, &bot_giocatore);
             if (controllo_vittoria(campo1, &bot_giocatore)) {
-                running = false;
                 return;
             }
         } while (BOTgestisci_campo(campo1, bot) == true);
@@ -201,8 +193,6 @@ void timer() {
 	platform_sleep(750);
 	stampa_titolo(true);
 }
-	
-// LEGENDA: campo 0 = acqua, 2 = nave non posizionata
 	
 bool gestisci_campo(int campo[DIM_CAMPO][DIM_CAMPO], Giocatore *giocatore) {
     int riga;
@@ -232,12 +222,12 @@ bool gestisci_campo(int campo[DIM_CAMPO][DIM_CAMPO], Giocatore *giocatore) {
     giocatore->colpi_dati++;
 	
     // gestione
-    if (campo[riga][colonna] == 0) {
-        campo[riga][colonna] = 3;  
+    if (campo[riga][colonna] == ACQUA) {
+        campo[riga][colonna] = MANCATO;  
         return false; 
     } 
-    else if (campo[riga][colonna] == 2) {
-        campo[riga][colonna] = 1;   
+    else if (campo[riga][colonna] == NAVE) {
+        campo[riga][colonna] = COLPITO;   
         giocatore->colpi_a_segno++;
         return true;
     }
@@ -245,14 +235,12 @@ bool gestisci_campo(int campo[DIM_CAMPO][DIM_CAMPO], Giocatore *giocatore) {
     return false;
 }
 	
-// LEGENDA:  campo 0 = acqua, 2 = nave non colpita, 1 = nave colpita, 3 = acqua colpita
-	
 bool controllo_vittoria(int campo[DIM_CAMPO][DIM_CAMPO], Giocatore *giocatore) {
 	int percentuale;
 	
     for (int i = 0; i < DIM_CAMPO; i++) {
         for (int j = 0; j < DIM_CAMPO; j++) {
-            if (campo[i][j] == 2) {
+            if (campo[i][j] == NAVE) {
                 return false; 
             }
         }
@@ -271,7 +259,7 @@ bool controllo_vittoria(int campo[DIM_CAMPO][DIM_CAMPO], Giocatore *giocatore) {
 	    percentuale = 0;
     printf("Percentuale di riuscita: %d%%", percentuale);
 	    
-    printf("\n\nClicca INVIO volte per chiudere il gioco.");
+    printf("\n\nClicca INVIO per chiudere il gioco.");
    	getchar();
     	
     return true;

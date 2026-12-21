@@ -5,10 +5,8 @@
 
 #define DIM_CAMPO 10
 
-#define NAVE_3A 3
-#define NAVE_3B 3
-#define NAVE_3C 3
-#define NAVE_1  1
+#define NAVE_GRANDE   3
+#define NAVE_PICCOLA  1
 
 typedef enum {
     ACQUA = 0,

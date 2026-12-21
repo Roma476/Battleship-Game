@@ -15,19 +15,19 @@ void posiziona_navi(int campo[DIM_CAMPO][DIM_CAMPO], Giocatore *giocatore) {
 	
 	printf("\n\nNavi disponibili:\n");
 	printf("NNN\tNNN\tNNN\tN");
-	inserisci_nave(campo, giocatore, NAVE_3A);
+	inserisci_nave(campo, giocatore, NAVE_GRANDE);
 	
 	printf("\n\nNavi disponibili:\n");
 	printf("NNN\tNNN\tN");
-	inserisci_nave(campo, giocatore, NAVE_3B);
+	inserisci_nave(campo, giocatore, NAVE_GRANDE);
 	
 	printf("\n\nNavi disponibili:\n");
 	printf("NNN\tN");
-	inserisci_nave(campo, giocatore, NAVE_3C);
+	inserisci_nave(campo, giocatore, NAVE_GRANDE);
 	
 	printf("\n\nNavi disponibili:\n");
 	printf("N");
-	inserisci_nave(campo, giocatore, NAVE_1);
+	inserisci_nave(campo, giocatore, NAVE_PICCOLA);
 }
 
 void inserisci_nave(int campo[DIM_CAMPO][DIM_CAMPO], Giocatore *giocatore, int lunghezza) {
