@@ -9,7 +9,7 @@ void pulisci_buffer();
 	
 void stampa_titolo(bool pulisci);
 void stampa_regole();
-int scelta_modalita();
+Modalita scelta_modalita();
 void timer();
 
 void modalita1(int campo1[DIM_CAMPO][DIM_CAMPO], int campo2[DIM_CAMPO][DIM_CAMPO], Giocatore *giocatore1, Giocatore *giocatore2);
